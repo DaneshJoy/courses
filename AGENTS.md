@@ -37,15 +37,16 @@ Base Path: `/courses/`.
 
 ## Prototype فعلی (بدون VitePress)
 
-فایل‌ها: `index.html`، `assets/portal.css`، `assets/portal.js`، `assets/fonts/` (Vazirmatn + OFL).
+فایل‌ها: `index.html`، `assets/portal.css`، `assets/portal.js`، `assets/fonts/` (Vazirmatn + OFL)، `assets/favicon.png` و `assets/logo-text.png` (کپی لوگوی سایت؛ مسیر نسبی چون Base Path برابر `/courses/` است).
 
+- Header برنددار (`.topbar` با `.brand` → `/`)؛ Favicon نسبی `./assets/favicon.png`.
 - داده از `data/registry.json` (تولیدی، Commit نمی‌شود) خوانده می‌شود؛ با `python3 ../workspace-tools/build-registry.py` ساخته می‌شود.
 - تب‌ها و Badge مراکز فقط از داده ساخته می‌شوند؛ نام/ID مرکز در کد نیست.
 - جستجو سراسری است؛ `?center=` و `?q=` و `?lang=` در URL نگه داشته می‌شوند؛ مقدار `center` نامعتبر به «همه» برمی‌گردد.
 - نرمال‌سازی فارسی: ي/ی، ك/ک، اعراب، نیم‌فاصله، ارقام فارسی/عربی، Case-insensitive انگلیسی.
 - پیش‌نمایش: `python3 ../workspace-tools/serve.py` → `http://127.0.0.1:8000/courses/`.
 - کارت‌ها با JavaScript رندر می‌شوند؛ Prerender/SSG بدون JS هنوز انجام نشده (Stage 1b/2).
-- صفحه `/courses/<id>/` وجود ندارد؛ لینک کارت‌ها تا Stage 1 به 404 می‌رسد.
+- صفحه‌های `/courses/<id>/` اکنون Landing موقت هر مخزن دوره هستند (Stage 1a)؛ محتوای جلسه در Stage 2.
 
 ## وضعیت
 
