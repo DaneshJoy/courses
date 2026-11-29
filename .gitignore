@@ -1,0 +1,10 @@
+node_modules/
+.vitepress/cache/
+.vitepress/dist/
+dist/
+.output/
+*.log
+.DS_Store
+
+# تولیدی توسط Orchestrator؛ Commit نمی‌شود
+data/registry.json

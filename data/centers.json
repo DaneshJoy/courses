@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "centers": [
+    {
+      "id": "shahed",
+      "title": { "fa": "دانشگاه شاهد", "en": "Shahed University" },
+      "shortTitle": { "fa": "شاهد", "en": "Shahed" },
+      "order": 10,
+      "color": "#0f766e",
+      "logo": "centers/shahed.svg",
+      "hideWhenEmpty": true
+    },
+    {
+      "id": "jd-sharif",
+      "title": { "fa": "جهاد دانشگاهی صنعتی شریف", "en": "JD Sharif" },
+      "shortTitle": { "fa": "جهاد شریف", "en": "JD Sharif" },
+      "order": 20,
+      "color": "#1d4ed8",
+      "logo": "centers/jd-sharif.svg",
+      "hideWhenEmpty": true
+    }
+  ]
+}
