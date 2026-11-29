@@ -268,6 +268,24 @@ input[type="search"]:focus-visible {
 
 .meta-muted { color: var(--color-muted); font-size: .8125rem; }
 
+.tag {
+  padding-inline: .5rem;
+  padding-block: .05rem;
+  border: 1px solid color-mix(in srgb, var(--color-accent2) 35%, var(--color-border));
+  border-radius: var(--radius-sm);
+  color: var(--color-accent2);
+  font-size: .75rem;
+}
+
+.locale-badge {
+  padding-inline: .4rem;
+  border: 1px solid var(--color-border);
+  border-radius: .375rem;
+  color: var(--color-muted);
+  font-family: var(--font-family-code);
+  font-size: .6875rem;
+}
+
 /* Empty / error state */
 .empty {
   display: grid;
@@ -295,8 +313,8 @@ input[type="search"]:focus-visible {
 }
 
 .btn:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
+  border-color: var(--color-accent2);
+  color: var(--color-accent2);
 }
 
 /* Footer */

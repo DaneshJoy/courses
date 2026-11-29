@@ -7,7 +7,7 @@ Base Path: `/courses/`.
 - صفحه کارت‌ها در `/courses/`، تب مراکز، جستجو و فیلتر.
 - مالک `data/centers.json`: تنها مرجع مراکز و تب‌ها.
 - مصرف `registry.json` تولیدی در زمان Build به‌صورت Static در Bundle.
-- در توسعه محلی بدون Orchestrator: داده از `data/fixtures/`.
+- در توسعه محلی بدون Orchestrator: فعلاً `data/registry.json` تولیدی؛ Fixture در Stage 1b.
 
 ## مراکز
 

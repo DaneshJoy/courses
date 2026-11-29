@@ -13,6 +13,8 @@ const I18N = {
     count: '{n} دوره',
     lessons: '{n} جلسه',
     error: 'دادهٔ دوره‌ها بارگذاری نشد. اسکریپت workspace-tools/build-registry.py را اجرا کنید.',
+    metaDesc: 'فهرست دوره‌های آموزشی به تفکیک مرکز ارائه‌دهنده.',
+    levels: { beginner: 'مقدماتی', intermediate: 'متوسط', advanced: 'پیشرفته' },
     footer: '© ۱۴۰۵ سعید محققی',
     themeLabel: 'تغییر پوسته',
     langLabel: 'تغییر زبان',
@@ -31,6 +33,8 @@ const I18N = {
     count: '{n} courses',
     lessons: '{n} lessons',
     error: 'Course data failed to load. Run workspace-tools/build-registry.py.',
+    metaDesc: 'All courses, grouped by the center that offers them.',
+    levels: { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' },
     footer: '© 2026 Saeed Mohagheghi',
     themeLabel: 'Toggle theme',
     langLabel: 'Switch language',
@@ -72,6 +76,16 @@ function t(key, vars) {
 
 function centerOf(id) {
   return registry.centers.find((c) => c.id === id);
+}
+
+function validRegistry(data) {
+  const isCenter = (c) => Boolean(c) && typeof c.id === 'string'
+    && c.title && typeof c.title.fa === 'string';
+  const isCourse = (c) => Boolean(c) && typeof c.id === 'string'
+    && typeof c.url === 'string' && c.title && c.summary
+    && Array.isArray(c.centers) && Array.isArray(c.locales);
+  return Boolean(data) && Array.isArray(data.centers) && Array.isArray(data.courses)
+    && data.centers.every(isCenter) && data.courses.every(isCourse);
 }
 
 function searchText(course) {
@@ -245,6 +259,27 @@ function courseCard(course) {
     meta.appendChild(lessons);
   }
 
+  if (course.level) {
+    const level = document.createElement('span');
+    level.className = 'meta-muted';
+    level.textContent = (I18N[state.lang].levels || {})[course.level] || course.level;
+    meta.appendChild(level);
+  }
+
+  for (const locale of course.locales) {
+    const chip = document.createElement('span');
+    chip.className = 'locale-badge';
+    chip.textContent = String(locale).toUpperCase();
+    meta.appendChild(chip);
+  }
+
+  for (const tag of (course.tags || []).slice(0, 3)) {
+    const chip = document.createElement('span');
+    chip.className = 'tag';
+    chip.textContent = tag;
+    meta.appendChild(chip);
+  }
+
   body.appendChild(meta);
   link.append(cover, body);
   return link;
@@ -280,6 +315,8 @@ function applyLang(lang) {
   root.lang = lang;
   root.dir = lang === 'en' ? 'ltr' : 'rtl';
   document.title = t('docTitle');
+  const meta = document.querySelector('meta[name="description"]');
+  if (meta) meta.content = t('metaDesc');
 
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     el.textContent = t(el.dataset.i18n);
@@ -354,7 +391,9 @@ async function boot() {
     const response = await fetch('./data/registry.json', { cache: 'no-cache' });
     if (!response.ok) throw new Error(String(response.status));
     registry = await response.json();
+    if (!validRegistry(registry)) throw new Error('invalid registry');
   } catch (error) {
+    registry = null;
     showError();
     return;
   }
