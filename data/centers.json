@@ -4,7 +4,7 @@
     {
       "id": "shahed",
       "title": { "fa": "دانشگاه شاهد", "en": "Shahed University" },
-      "shortTitle": { "fa": "شاهد", "en": "Shahed" },
+      "shortTitle": { "fa": "دانشگاه شاهد", "en": "Shahed Uni." },
       "order": 10,
       "color": "#0f766e",
       "logo": "centers/Shahed_University.svg",
