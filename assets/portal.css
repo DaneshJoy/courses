@@ -187,13 +187,12 @@ input[type="search"]:focus-visible {
 .grid {
   display: grid;
   gap: var(--space-4);
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   padding-block: var(--space-4);
 }
 
 .course-card {
-  display: grid;
-  grid-template-rows: auto 1fr;
+  position: relative;
   overflow: hidden;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -201,6 +200,17 @@ input[type="search"]:focus-visible {
   color: inherit;
   text-decoration: none;
   transition: .2s;
+}
+
+/* Center-colored bar pinned to the physical right edge (design spec, kept in RTL);
+   overflow:hidden + card radius clip it to the rounded corners */
+.course-card::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  inline-size: .375rem;
+  background: var(--badge-color, var(--color-accent2));
 }
 
 .course-card:hover {
@@ -212,18 +222,6 @@ input[type="search"]:focus-visible {
 .course-card:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
-}
-
-.card-cover {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 16 / 9;
-  font-size: 2.25rem;
-  font-weight: 800;
-  color: color-mix(in srgb, var(--badge-color, var(--color-accent)) 70%, var(--color-text));
-  background: linear-gradient(135deg,
-    color-mix(in srgb, var(--badge-color, var(--color-accent)) 22%, var(--color-card)),
-    var(--color-surface));
 }
 
 .card-body {
@@ -402,6 +400,7 @@ footer a:hover { color: var(--color-accent2); }
 @media (max-width: 640px) {
   .shell { padding-inline: 1rem; }
   .brand img { block-size: 2rem; }
+  .grid { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {

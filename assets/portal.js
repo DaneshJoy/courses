@@ -214,11 +214,6 @@ function courseCard(course) {
   const title = course.title[state.lang] || course.title.fa;
   const summary = course.summary[state.lang] || course.summary.fa || '';
 
-  const cover = document.createElement('div');
-  cover.className = 'card-cover';
-  cover.setAttribute('aria-hidden', 'true');
-  cover.textContent = (title || '?').trim().charAt(0);
-
   const body = document.createElement('div');
   body.className = 'card-body';
 
@@ -281,7 +276,7 @@ function courseCard(course) {
   }
 
   body.appendChild(meta);
-  link.append(cover, body);
+  link.appendChild(body);
   return link;
 }
 
