@@ -35,6 +35,18 @@ Base Path: `/courses/`.
 - ARIA: `tablist`/`tab`/`tabpanel`، `aria-selected`، `aria-controls`، کلیدهای جهت‌دار (در RTL معکوس)، Home/End، `aria-live="polite"` برای تعداد نتایج.
 - استایل طبق `TEACHING-PORTAL-STYLE-GUIDE.md`.
 
+## Prototype فعلی (بدون VitePress)
+
+فایل‌ها: `index.html`، `assets/portal.css`، `assets/portal.js`، `assets/fonts/` (Vazirmatn + OFL).
+
+- داده از `data/registry.json` (تولیدی، Commit نمی‌شود) خوانده می‌شود؛ با `python3 ../workspace-tools/build-registry.py` ساخته می‌شود.
+- تب‌ها و Badge مراکز فقط از داده ساخته می‌شوند؛ نام/ID مرکز در کد نیست.
+- جستجو سراسری است؛ `?center=` و `?q=` و `?lang=` در URL نگه داشته می‌شوند؛ مقدار `center` نامعتبر به «همه» برمی‌گردد.
+- نرمال‌سازی فارسی: ي/ی، ك/ک، اعراب، نیم‌فاصله، ارقام فارسی/عربی، Case-insensitive انگلیسی.
+- پیش‌نمایش: `python3 ../workspace-tools/serve.py` → `http://127.0.0.1:8000/courses/`.
+- کارت‌ها با JavaScript رندر می‌شوند؛ Prerender/SSG بدون JS هنوز انجام نشده (Stage 1b/2).
+- صفحه `/courses/<id>/` وجود ندارد؛ لینک کارت‌ها تا Stage 1 به 404 می‌رسد.
+
 ## وضعیت
 
-Scaffold: `data/centers.json` با دو مرکز `shahed` و `jd-sharif`. Schema نهایی `registry.json` و Fixture در Stage 1b تعیین می‌شوند.
+Prototype Portal (تب مراکز، جستجو، کارت‌ها، دو زبان، دو تم) آماده است. Validation اجرایی، Fixture و Prerender در Stage 1b.
