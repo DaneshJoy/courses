@@ -11,10 +11,8 @@ const I18N = {
     emptySearch: 'نتیجه‌ای برای جستجو پیدا نشد.',
     clear: 'پاک‌کردن جستجو',
     count: '{n} دوره',
-    lessons: '{n} جلسه',
     error: 'دادهٔ دوره‌ها بارگذاری نشد. اسکریپت workspace-tools/build-registry.py را اجرا کنید.',
     metaDesc: 'فهرست دوره‌های آموزشی به تفکیک مرکز ارائه‌دهنده.',
-    levels: { beginner: 'مقدماتی', intermediate: 'متوسط', advanced: 'پیشرفته' },
     footer: '© ۱۴۰۵ سعید محققی',
     themeLabel: 'تغییر پوسته',
     langLabel: 'تغییر زبان',
@@ -31,10 +29,8 @@ const I18N = {
     emptySearch: 'No courses match your search.',
     clear: 'Clear search',
     count: '{n} courses',
-    lessons: '{n} lessons',
     error: 'Course data failed to load. Run workspace-tools/build-registry.py.',
     metaDesc: 'All courses, grouped by the center that offers them.',
-    levels: { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' },
     footer: '© 2026 Saeed Mohagheghi',
     themeLabel: 'Toggle theme',
     langLabel: 'Switch language',
@@ -201,82 +197,67 @@ function onTabKey(event) {
   selectCenter(tabs[next].dataset.center);
 }
 
+// Decorative marks, tinted with the card accent via currentColor; aria-hidden.
+const CARD_MARK = '<svg class="icon" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="14" cy="16" r="4"/><circle cx="38" cy="12" r="4"/><circle cx="26" cy="28" r="5"/><circle cx="12" cy="40" r="4"/><circle cx="40" cy="40" r="4"/><path d="M17.5 18l5 6M34.5 14l-6 11M22 31l-7 6M30 31.5l7 5.5"/></svg>';
+const TAB_MARK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.2 2.7 3 6 3s6-1.8 6-3v-4.5"/></svg>';
+
 function courseCard(course) {
   const link = document.createElement('a');
-  link.className = 'course-card';
+  link.className = 'course';
   link.href = course.url;
 
   const primaryCenter = centerOf(course.centers[0]);
   if (primaryCenter && primaryCenter.color) {
-    link.style.setProperty('--badge-color', primaryCenter.color);
+    link.style.setProperty('--center', primaryCenter.color);
   }
 
-  const title = course.title[state.lang] || course.title.fa;
-  const summary = course.summary[state.lang] || course.summary.fa || '';
+  const card = document.createElement('div');
+  card.className = 'card';
 
-  const body = document.createElement('div');
-  body.className = 'card-body';
+  const centerName = primaryCenter
+    ? ((primaryCenter.shortTitle || primaryCenter.title)[state.lang] || primaryCenter.title.fa)
+    : '';
+  const tab = document.createElement('div');
+  tab.className = 'tab';
+  tab.insertAdjacentHTML('beforeend', TAB_MARK);
+  const tabLabel = document.createElement('span');
+  tabLabel.textContent = centerName;
+  tab.appendChild(tabLabel);
+  card.appendChild(tab);
 
+  const head = document.createElement('div');
+  head.className = 'head';
   const heading = document.createElement('h2');
-  heading.className = 'card-title';
-  heading.textContent = title;
-  body.appendChild(heading);
+  heading.className = 'title';
+  heading.textContent = course.title[state.lang] || course.title.fa;
+  head.appendChild(heading);
+  head.insertAdjacentHTML('beforeend', CARD_MARK);
+  card.appendChild(head);
 
+  const line = document.createElement('hr');
+  line.className = 'line';
+  line.setAttribute('aria-hidden', 'true');
+  card.appendChild(line);
+
+  const summary = course.summary[state.lang] || course.summary.fa || '';
   if (summary) {
     const text = document.createElement('p');
-    text.className = 'card-summary';
+    text.className = 'desc';
     text.textContent = summary;
-    body.appendChild(text);
+    card.appendChild(text);
   }
 
-  const meta = document.createElement('div');
-  meta.className = 'card-meta';
-
-  for (const id of course.centers) {
-    const center = centerOf(id);
-    if (!center) continue;
-    const badge = document.createElement('span');
-    badge.className = 'badge';
-    if (center.color) badge.style.setProperty('--badge-color', center.color);
-    const dot = document.createElement('span');
-    dot.className = 'badge-dot';
-    badge.appendChild(dot);
-    badge.appendChild(document.createTextNode(
-      (center.shortTitle || center.title)[state.lang] || center.title.fa,
-    ));
-    meta.appendChild(badge);
-  }
-
-  if (course.lessonCount > 0) {
-    const lessons = document.createElement('span');
-    lessons.className = 'meta-muted';
-    lessons.textContent = t('lessons', { n: num(course.lessonCount, state.lang) });
-    meta.appendChild(lessons);
-  }
-
-  if (course.level) {
-    const level = document.createElement('span');
-    level.className = 'meta-muted';
-    level.textContent = (I18N[state.lang].levels || {})[course.level] || course.level;
-    meta.appendChild(level);
-  }
-
-  for (const locale of course.locales) {
-    const chip = document.createElement('span');
-    chip.className = 'locale-badge';
-    chip.textContent = String(locale).toUpperCase();
-    meta.appendChild(chip);
-  }
-
+  const tags = document.createElement('ul');
+  tags.className = 'tags';
   for (const tag of (course.tags || []).slice(0, 3)) {
-    const chip = document.createElement('span');
-    chip.className = 'tag';
-    chip.textContent = tag;
-    meta.appendChild(chip);
+    const item = document.createElement('li');
+    item.textContent = tag;
+    if (/[\u0600-\u06FF]/.test(tag)) item.setAttribute('lang', 'fa');
+    tags.appendChild(item);
   }
+  card.appendChild(tags);
 
-  body.appendChild(meta);
-  link.appendChild(body);
+  link.appendChild(card);
   return link;
 }
 
