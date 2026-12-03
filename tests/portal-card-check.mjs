@@ -144,13 +144,13 @@ check('old card classes are gone', !/\.course-card/.test(css));
 check('card radius token is 15px', /--r:\s*\.9375rem/.test(css));
 check('fillet token is 16px and tab is 40px',
   /--f:\s*1rem/.test(css) && /--tab-h:\s*2\.5rem/.test(css));
-check('card is 400px max and 300px min',
-  /max-inline-size:\s*25rem/.test(css) && /min-block-size:\s*18\.75rem/.test(css));
-check('grid keeps two centered max-400px tracks',
-  /grid-template-columns:\s*repeat\(2, minmax\(0, 25rem\)\)/.test(css)
-  && /justify-content:\s*center/.test(css));
-check('course title is 1.7rem and description 0.96rem',
-  /\.title\s*\{[^}]*font-size:\s*1\.7rem/.test(css)
+check('card is 480px max and 240px min',
+  /max-inline-size:\s*30rem/.test(css) && /min-block-size:\s*15rem/.test(css));
+check('grid keeps two 30rem tracks with even spacing',
+  /grid-template-columns:\s*repeat\(2, minmax\(0, 30rem\)\)/.test(css)
+  && /justify-content:\s*space-evenly/.test(css));
+check('course title is 1.5rem and description 0.96rem',
+  /\.title\s*\{[^}]*font-size:\s*1\.5rem/.test(css)
   && /\.desc\s*\{[^}]*font-size:\s*\.96rem/.test(css));
 check('description is a single truncated line',
   /\.desc\s*\{[^}]*white-space:\s*nowrap/.test(css)

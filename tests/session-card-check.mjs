@@ -1,8 +1,8 @@
 // Focused assert-based check for the course lesson/session cards.
 // Verifies against the REAL course.js source (ai-bme-intro prototype) and the seven repos:
 //   1. empty lessons keep the empty state and render no cards
-//   2. two lessons render numbered li.session > .card sheets (no links; RTL/Farsi titles)
-//   3. ai-bme-intro course.json registers the two sample lessons with existing files
+//   2. two lessons render numbered li.session > a.card sheets linked to built pages (RTL/Farsi)
+//   3. ai-bme-intro course.json registers the ten imported lessons with existing files
 //   4. course.css carries the exact flat-paper session treatment and a course-local accent
 //   5. the seven prototypes are identical except their per-course --session-accent
 import { readFileSync, existsSync } from 'node:fs';
@@ -70,7 +70,7 @@ const courseText = (field) => state.course[field][state.lang] || state.course[fi
 
 const renderCourse = new Function(
   'document', 'state', 't', 'num', 'courseText',
-  `const $ = (sel) => document.querySelector(sel);\n${grab('renderCourse')}\nreturn renderCourse;`,
+  `const $ = (sel) => document.querySelector(sel);\n${grabConst('lessonHref')}${grab('renderCourse')}\nreturn renderCourse;`,
 )(doc, state, t, num, courseText);
 
 const textOf = (node) => node.children.map((c) => (c.tag === '#text' ? c.text : textOf(c))).join('');
@@ -94,7 +94,7 @@ renderCourse();
 check('empty lessons keep the empty state visible', els['#lessons-empty'].hidden === false);
 check('empty lessons render no cards', els['#lessons'].children.length === 0);
 
-// 2. Two populated lessons: numbered paper cards, no links, RTL/Farsi rendering.
+// 2. Two populated lessons: numbered paper cards linked to built pages, RTL/Farsi rendering.
 course.lessons = [
   { id: '01-introduction', title: { fa: 'مقدمهٔ هوش مصنوعی', en: 'Introduction to AI' },
     summary: { fa: 'تعریف هوش مصنوعی و جایگاه آن.', en: 'Defining AI.' },
@@ -108,14 +108,20 @@ const list = els['#lessons'];
 const cards = list.children;
 check('two lessons render two session cards', cards.length === 2);
 check('cards are li.session', cards.every((c) => c.tag === 'li' && c.className === 'session'));
-check('session cards are not links (no anchor inside)', walkTags(list, 'a').length === 0);
+check('session cards are links, one anchor per card', walkTags(list, 'a').length === 2);
 check('empty state hidden when lessons exist', els['#lessons-empty'].hidden === true);
 
 const sheets = cards.map((c) => c.children[0]);
 check('each card is one .card sheet', sheets.every((s) => s.className === 'card'));
-check('sheet minimum height matches the course card (300px)',
-  /min-block-size:\s*18\.75rem/.test(css));
+check('each sheet is an anchor to its built page',
+  sheets.every((s) => s.tag === 'a' && typeof s.attrs.href === 'string'));
+check('card href swaps .md for the built .html route',
+  sheets[0].attrs.href === 'lessons/01-introduction.html'
+  && sheets[1].attrs.href === 'lessons/02-pattern-recognition.html');
+check('sheet minimum height matches the course card (240px)',
+  /min-block-size:\s*15rem/.test(css));
 check('sheets fill their grid row evenly', /\.card\s*\{[^}]*block-size:\s*100%/.test(css));
+check('linked card keeps the paper look', /a\.card\s*\{[^}]*text-decoration:\s*none/.test(css));
 
 const nums = sheets.map((s) => walkClass(s, 'num')[0]);
 check('cards have a number ribbon (.num)', nums.every(Boolean));
@@ -143,19 +149,19 @@ check('English mode renders the en title',
   walkClass(els['#lessons'], 'title').map(textOf)[0] === 'Introduction to AI');
 state.lang = 'fa';
 
-// 3. Manifest: ai-bme-intro registers the two sample lessons with existing files.
+// 3. Manifest: ai-bme-intro registers the ten imported lessons with existing files.
 const manifest = JSON.parse(read('ai-bme-intro/course.json'));
-check('manifest registers exactly two sample lessons',
-  Array.isArray(manifest.lessons) && manifest.lessons.length === 2);
+check('manifest registers the ten imported lessons',
+  Array.isArray(manifest.lessons) && manifest.lessons.length === 10);
 for (const lesson of manifest.lessons) {
   check(`lesson ${lesson.id}: stable id`, /^[a-z0-9-]+$/.test(lesson.id));
   check(`lesson ${lesson.id}: localized title`,
     typeof lesson.title?.fa === 'string' && typeof lesson.title?.en === 'string');
   check(`lesson ${lesson.id}: localized summary`,
     typeof lesson.summary?.fa === 'string' && typeof lesson.summary?.en === 'string');
-  check(`lesson ${lesson.id}: file under lessons/*.md`, /^lessons\/[a-z0-9-]+\.md$/.test(lesson.file));
+  check(`lesson ${lesson.id}: file under lessons/*.md`, /^lessons\/[a-z0-9_-]+\.md$/.test(lesson.file));
   check(`lesson ${lesson.id}: format markdown`, lesson.format === 'markdown');
-  check(`lesson ${lesson.id}: file exists`, existsSync(path.join(ws, 'ai-bme-intro', lesson.file)));
+  check(`lesson ${lesson.id}: file exists`, existsSync(path.join(ws, 'ai-bme-intro', 'docs', lesson.file)));
 }
 
 // 4. CSS: exact flat-paper session treatment with a course-local accent.
@@ -173,9 +179,9 @@ check('ribbon fillets are radial gradients in the ribbon color',
 check('number and line actually use the course-local accent',
   /\.num b\s*\{[^}]*color:\s*var\(--session-accent\)/.test(css)
   && /\.line\s*\{[^}]*background:\s*var\(--session-accent\)/.test(css));
-check('lesson grid centers two max-400px tracks',
-  /grid-template-columns:\s*repeat\(2, minmax\(0, 25rem\)\)/.test(css)
-  && /justify-content:\s*center/.test(css));
+check('lesson grid keeps two 30rem tracks with even spacing',
+  /grid-template-columns:\s*repeat\(2, minmax\(0, 30rem\)\)/.test(css)
+  && /justify-content:\s*space-evenly/.test(css));
 check('lesson grid collapses to one column on mobile',
   /@media \(max-width: 640px\)[\s\S]*?\.lessons\s*\{\s*grid-template-columns:\s*1fr/.test(css));
 check('lesson list keeps its list semantics', /<ol id="lessons" class="lessons" role="list">/.test(read('ai-bme-intro/index.html')));

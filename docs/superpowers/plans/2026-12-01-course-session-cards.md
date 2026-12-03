@@ -14,7 +14,7 @@
 
 - Center IDs, names, and colors come from `courses/data/centers.json`; do not hardcode center identity in UI.
 - One accent variable per card (`--c2`). Accent colors are single flat colors, never gradients.
-- 15px card radius; both cards max 400px wide and min 300px tall; 16px fillet radius; 40px ribbon.
+- 15px card radius; both cards max 480px wide and min 240px tall; 16px fillet radius; 40px ribbon.
 - Ribbons and fillets use physical `left`/`right` on purpose (documented exception to the logical-CSS rule).
 - Session-card accent is local to each course via `--session-accent`; it is not inferred from or duplicated from center configuration.
 - Keep each repository independent; do not copy source content between repositories.
@@ -81,6 +81,7 @@
 ## Self-review notes
 
 - The sample lessons are added only to `ai-bme-intro`; no other educational content is rewritten.
-- The lesson list remains a prototype card preview; actual Markdown rendering/navigation is explicitly deferred to the planned compiler stage, so `li.session` is intentionally not a link yet.
+- Update (2026-12-02): the lesson list still renders the prototype cards, but each `li.session > a.card` now links to the built VitePress page (`lessons/*.html`) when the manifest has a `file`; repos without a build keep an unlinked card. `workspace-tools/preview.py` merges the built pages into the assembled preview.
+- Update (2026-12-02): the card tracks and max width are `30rem` (480px) with `min-block-size: 15rem` (240px); the checks, style guide and this note follow that value.
 - The earlier badge/stripe/locale-chip card design is discarded; no `.badge`, `.card-body`, or `--badge-color` remains in the card code.
 - Course `tags[]` are editable sample metadata, not invented educational content.
