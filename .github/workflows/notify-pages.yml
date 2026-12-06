@@ -1,0 +1,21 @@
+name: notify-pages
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.PAGES_DISPATCH_TOKEN }}
+    steps:
+      - name: Trigger Pages deploy
+        if: env.GH_TOKEN != ''
+        run: |
+          gh api repos/DaneshJoy/DaneshJoy.github.io/dispatches --input - <<EOF
+          {"event_type":"course-updated","client_payload":{"repo":"$GITHUB_REPOSITORY","sha":"$GITHUB_SHA"}}
+          EOF
+      - name: Token not configured
+        if: env.GH_TOKEN == ''
+        run: echo "::warning::PAGES_DISPATCH_TOKEN is not set; the daily Pages schedule will refresh the site instead."
