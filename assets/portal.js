@@ -231,7 +231,12 @@ function courseCard(course) {
   heading.className = 'title';
   heading.textContent = course.title[state.lang] || course.title.fa;
   head.appendChild(heading);
-  head.insertAdjacentHTML('beforeend', CARD_MARK);
+  // The institution mark is per-center data (centers.json → icon); the generic
+  // network mark only fills in when a center has no icon yet.
+  const mark = primaryCenter && typeof primaryCenter.icon === 'string' && primaryCenter.icon.trim()
+    ? primaryCenter.icon
+    : CARD_MARK;
+  head.insertAdjacentHTML('beforeend', mark);
   card.appendChild(head);
 
   const line = document.createElement('hr');

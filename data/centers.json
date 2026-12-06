@@ -7,6 +7,7 @@
       "shortTitle": { "fa": "دانشگاه شاهد", "en": "Shahed Uni." },
       "order": 10,
       "color": "#0f766e",
+      "icon": "<svg class='icon institution-icon shahed-icon' viewBox='0 0 64 64' fill='none' stroke='currentColor' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 23 32 9 59 23 32 37 5 23Z'/><path d='M14 28v15l18 10 18-10V28M55 25v17'/><path d='M24 33v9h16v-9M32 37v9'/></svg>",
       "logo": "centers/Shahed_University.svg",
       "hideWhenEmpty": true
     },
@@ -16,6 +17,7 @@
       "shortTitle": { "fa": "جهاد شریف", "en": "JD Sharif" },
       "order": 20,
       "color": "#1d4ed8",
+      "icon": "<svg class='icon institution-icon sharif-ai-icon' viewBox='0 0 64 64' fill='none' stroke='currentColor' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='17' y='17' width='30' height='30' rx='8'/><path d='M25 29h.1M39 29h.1M25 37c4 4 10 4 14 0'/><path d='M32 7v10M32 47v10M7 32h10M47 32h10'/><path d='M13 13l7 7M44 44l7 7M51 13l-7 7M20 44l-7 7'/></svg>",
       "logo": "centers/jdsharif.svg",
       "hideWhenEmpty": true
     }

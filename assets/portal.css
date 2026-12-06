@@ -202,10 +202,10 @@ input[type="search"]:focus-visible {
 /* Cards — flat-paper (samples: course-card-flat.html / session-card-flat.html; §۵) */
 .grid {
   display: grid;
-  gap: var(--space-5) var(--space-4); /* row gap leaves room for the curled shadows */
+  gap: var(--space-5) var(--space-5); /* row gap leaves room for the curled shadows */
   grid-template-columns: repeat(2, minmax(0, 30rem));
   justify-content: space-evenly;
-  padding-block: var(--space-4);
+  padding-block: var(--space-5);
 }
 
 /* The anchor is the flat wrapper; the sheet is .card, so the curled-corner
@@ -217,6 +217,9 @@ input[type="search"]:focus-visible {
     color-mix(in srgb, var(--center, #5b2be0) 90%, black),
     color-mix(in srgb, var(--center, #8d73ff) 50%, white)
   );
+  /* Ribbon fill stays a single flat colour, tinted by the card accent so the
+     two institutions read differently without hardcoding center IDs. */
+  --tab-fill: color-mix(in srgb, var(--c2) 8%, var(--tab));
   position: relative;
   display: block;
   inline-size: 100%;
@@ -259,10 +262,16 @@ input[type="search"]:focus-visible {
   min-block-size: 15rem;    /* 240px, same as the session card */
   border-radius: var(--r);
   padding: calc(var(--tab-h) + 1.375rem) 1.875rem 1.75rem;
+  /* Paper stays a surface gradient, but carries a light accent wash so the
+     Shahed and JD Sharif cards are distinguishable at a glance. */
   background:
     var(--paper-noise),
-    linear-gradient(165deg, var(--paper-top), var(--paper));
-  box-shadow: inset 0 0 0 1px var(--paper-edge), 0 8px 10px -6px var(--paper-mid);
+    linear-gradient(165deg,
+      color-mix(in srgb, var(--c2) 11%, var(--paper-top)),
+      color-mix(in srgb, var(--c2) 4%, var(--paper)));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--c2) 24%, var(--paper-edge)),
+    0 8px 10px -6px var(--paper-mid);
 }
 
 /* Ribbon tab inside the sheet, top-left. Physical left on purpose: the design
@@ -276,7 +285,7 @@ input[type="search"]:focus-visible {
   display: flex;
   align-items: center;
   gap: .5rem;
-  background: var(--tab);
+  background: var(--tab-fill, var(--tab));
   border-radius: var(--r) 0 var(--f) 0;
   color: var(--c2);
   font-size: .85rem;
@@ -297,7 +306,7 @@ input[type="search"]:focus-visible {
   position: absolute;
   inline-size: var(--f);
   block-size: var(--f);
-  background: radial-gradient(circle at 100% 100%, transparent calc(var(--f) - .5px), var(--tab) var(--f));
+  background: radial-gradient(circle at 100% 100%, transparent calc(var(--f) - .5px), var(--tab-fill, var(--tab)) var(--f));
 }
 
 .tab::before { top: 0; right: calc(-1 * var(--f) + .5px); }
@@ -313,7 +322,7 @@ input[type="search"]:focus-visible {
 
 .title {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   font-weight: 700;
   line-height: 1.4;
   overflow-wrap: anywhere;
@@ -325,6 +334,8 @@ input[type="search"]:focus-visible {
   flex: none;
   color: var(--c2);
 }
+
+.institution-icon { display: block; }
 
 .line {
   block-size: 3px;
@@ -468,7 +479,25 @@ footer a:hover { color: var(--color-accent2); }
 @media (max-width: 640px) {
   .shell { padding-inline: 1rem; }
   .brand img { block-size: 2rem; }
-  .grid { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Gentle grid backdrop, matching the website hero (.hero-grid): same line
+   colour, 54px rhythm and horizontal fade, fixed behind the portal content. */
+body { isolation: isolate; }
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .22;
+  background-image:
+    linear-gradient(var(--color-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-border) 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: linear-gradient(90deg, transparent, black 55%, black);
 }
 
 /* Session cards on the course pages reuse this paper treatment but take their
