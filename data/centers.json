@@ -7,7 +7,7 @@
       "shortTitle": { "fa": "دانشگاه شاهد", "en": "Shahed Uni." },
       "order": 10,
       "color": "#0f766e",
-      "icon": "<svg class='icon institution-icon shahed-icon' viewBox='0 0 64 64' fill='none' stroke='currentColor' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 23 32 9 59 23 32 37 5 23Z'/><path d='M14 28v15l18 10 18-10V28M55 25v17'/><path d='M24 33v9h16v-9M32 37v9'/></svg>",
+      "icon": "<svg class='icon institution-icon shahed-icon' viewBox='0 0 64 64' fill='none' stroke='currentColor' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 23 32 9 59 23 32 37 5 23Z'/><path d='M14 28v15l18 10 18-10V28'/><path d='M55 25v17'/><circle cx='55' cy='46' r='2.2' fill='currentColor' stroke='none'/><path d='M20 44h6l3-6 4 11 3-5h8' stroke-width='2.2'/></svg>",
       "logo": "centers/Shahed_University.svg",
       "hideWhenEmpty": true
     },
@@ -17,7 +17,7 @@
       "shortTitle": { "fa": "جهاد شریف", "en": "JD Sharif" },
       "order": 20,
       "color": "#1d4ed8",
-      "icon": "<svg class='icon institution-icon sharif-ai-icon' viewBox='0 0 64 64' fill='none' stroke='currentColor' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='17' y='17' width='30' height='30' rx='8'/><path d='M25 29h.1M39 29h.1M25 37c4 4 10 4 14 0'/><path d='M32 7v10M32 47v10M7 32h10M47 32h10'/><path d='M13 13l7 7M44 44l7 7M51 13l-7 7M20 44l-7 7'/></svg>",
+      "icon": "<svg class='icon institution-icon sharif-ai-icon' viewBox='0 0 64 64' fill='none' stroke='currentColor' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='14' y='14' width='36' height='36' rx='8'/><path d='M24 6v8M32 6v8M40 6v8'/><path d='M24 50v8M32 50v8M40 50v8'/><path d='M6 24h8M6 32h8M6 40h8'/><path d='M50 24h8M50 32h8M50 40h8'/><path d='M22 41L42 23' stroke-width='2.2'/><g fill='currentColor' stroke='none'><circle cx='25' cy='33' r='2.4'/><circle cx='36' cy='25' r='2.4'/></g><g stroke-width='2'><circle cx='30' cy='40' r='2.2'/><circle cx='40' cy='32' r='2.2'/></g></svg>",
       "logo": "centers/jdsharif.svg",
       "hideWhenEmpty": true
     }
